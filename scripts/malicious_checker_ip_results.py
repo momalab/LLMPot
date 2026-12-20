@@ -1,11 +1,14 @@
 import argparse
 import json
+import os
 
 import requests
 
 from cfg import PROJECT_ROOT_DIR
 
-ABUSEIPDB_API_KEY = '***REMOVED***'
+ABUSEIPDB_API_KEY = os.environ.get('ABUSEIPDB_API_KEY')
+if not ABUSEIPDB_API_KEY:
+    raise SystemExit("Set the ABUSEIPDB_API_KEY environment variable to your AbuseIPDB API key.")
 
 
 def check_abuseipdb(ip_address):

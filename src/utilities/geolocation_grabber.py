@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 import ipinfo
 import json
@@ -20,7 +22,9 @@ def get_ip_info(ip):
 df2 = pd.read_csv(f'{PROJECT_ROOT_DIR}/src/utilities/ips.csv')
 # print(len(df2))
 # exit()
-access_token = '***REMOVED***'
+access_token = os.environ.get('IPINFO_TOKEN')
+if not access_token:
+    raise SystemExit("Set the IPINFO_TOKEN environment variable to your ipinfo.io access token.")
 handler = ipinfo.getHandler(access_token)
 
 country_count = {}

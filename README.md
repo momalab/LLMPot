@@ -131,6 +131,22 @@ python ./src/plots/mbtcp/bca_rva_anaerobic_variations.py
 
 ---
 
+## 🛡️ Honeypot IP Analysis
+
+These scripts call external APIs. Provide your own keys as environment variables (do not commit them):
+
+```bash
+# AbuseIPDB reputation check for IPs in scripts/results/distinct_ips_<database>.txt
+export ABUSEIPDB_API_KEY=<your-abuseipdb-key>
+python ./scripts/malicious_checker_ip_results.py --database <database>
+
+# Country counts for IPs in src/utilities/ips.csv (via ipinfo.io)
+export IPINFO_TOKEN=<your-ipinfo-token>
+python ./src/utilities/geolocation_grabber.py
+```
+
+---
+
 ## 📜 Cite Us
 
 If you find our work valuable, please cite our paper:
